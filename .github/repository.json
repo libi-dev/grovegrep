@@ -1,0 +1,19 @@
+{
+  "description": "Search across Git worktrees, staging areas and stashes in one command. See where a line survives in HEAD, the index or on disk. Includes JSON and offline HTML reports.",
+  "topics": [
+    "git",
+    "git-worktree",
+    "worktrees",
+    "git-tools",
+    "git-stash",
+    "code-search",
+    "grep",
+    "cli",
+    "developer-tools",
+    "terminal",
+    "golang",
+    "offline",
+    "codex-cli",
+    "claude-code"
+  ]
+}

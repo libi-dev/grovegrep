@@ -1,0 +1,7 @@
+/dist/
+/grovegrep
+/grovegrep.exe
+*.test
+*.out
+*.private.html
+__pycache__/
