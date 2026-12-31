@@ -153,8 +153,25 @@ func TestWorktrees(t *testing.T) {
 		must(t, os.WriteFile("docs/examples.json", append(js, '\n'), 0644))
 	}
 	code, out, errout := execute(t, "-repo", root, "-i", "-tracked", "-path", "src/cart.ts", "-json", "FREESHIPPING")
-	if code != 0 || errout != "" || !json.Valid([]byte(out)) || strings.Contains(out, "cart.test.ts") || strings.Contains(out, "/private/") || strings.Contains(out, "threshold") {
+	if code != 0 || errout != "" || strings.Contains(out, "export const freeShipping") {
 		t.Fatal(code, out, errout)
+	}
+	// Inspect repository-relative paths. On macOS the root itself can start
+	// with /private/var, independent of the ignored private/ directory.
+	var filtered result
+	must(t, json.Unmarshal([]byte(out), &filtered))
+	got := map[string][3]int{}
+	for _, s := range filtered.Scopes {
+		for _, h := range s.Hits {
+			got[s.Name+":"+h.Path] = h.Lines
+		}
+	}
+	want := map[string][3]int{
+		"fix/checkout:src/cart.ts": {0, 3, 0},
+		"(detached):src/cart.ts":   {2, 0, 0},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("filtered matches: got %v want %v", got, want)
 	}
 	if before != g(t, root, "worktree", "list", "--porcelain") {
 		t.Fatal("changed worktree registration")
